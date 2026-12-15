@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to student management system</h1>
+    <form action="addStudent" method="POST">
+        <label>name</label>
+        <input type="text" name="name"> <br><br>
+        <label>Regno</label>
+        <input type="text" name="regno"> <br><br>
+        <label>CGPA</label>
+        <input type="text" name="cgpa"> <br><br>
+        <button>Submit</button>
+    </form>
+    <p>{{students}}</p>
+    <table border = 1>
+        <tr>
+            <th>Name</th><th>Register Number</th><th>CGPA</th>
+        </tr>
+        {% for students in students %}
+        <tr>
+            <td>{{students.name}}</td>
+            <td>{{students.regno}}</td>
+            <td>{{students.cgpa}}</td>
+            <td>
+                <a href="/delete/{{students.name}}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
