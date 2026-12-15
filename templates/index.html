@@ -4,16 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <h1>Welcome to student management system</h1>
     <form action="addStudent" method="POST">
-        <label>name</label>
-        <input type="text" name="name"> <br><br>
-        <label>Regno</label>
-        <input type="text" name="regno"> <br><br>
-        <label>CGPA</label>
-        <input type="text" name="cgpa"> <br><br>
+        <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name">
+        </div>
+        <div class="form-row">
+            <label for="regno">Register Number</label>
+            <input id="regno" type="text" name="regno">
+        </div>
+        <div class="form-row">
+            <label for="cgpa">CGPA</label>
+            <input id="cgpa" type="text" name="cgpa">
+        </div>
         <button>Submit</button>
     </form>
     <p>{{students}}</p>
